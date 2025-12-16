@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les 11 Profils Relationnels | Lidy Williams Coaching</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --gold: #D4AF37; --gold-light: #F4E4C1; --red: #E21D1B; --red-dark: #A01410; --black: #1a1a1a; --gray: #555; }
+        body { font-family: 'Montserrat', sans-serif; background: #fafafa; color: var(--black); line-height: 1.6; }
+        header { background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 50%, #5A0B08 100%); padding: 20px; text-align: center; }
+        .logo { max-width: 200px; background: white; padding: 10px 20px; border-radius: 10px; }
+        .hero { background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 50%, #5A0B08 100%); color: white; padding: 60px 20px 80px; text-align: center; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 2.5em; margin-bottom: 20px; }
+        .hero h1 span { color: var(--gold); }
+        .hero p { font-size: 1.1em; opacity: 0.95; max-width: 700px; margin: 0 auto; line-height: 1.8; }
+        .profiles-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 15px; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav-btn { padding: 10px 12px; border: 2px solid var(--gold); background: white; color: var(--black); font-weight: 600; border-radius: 25px; cursor: pointer; transition: all 0.3s; font-size: 0.75em; }
+        .nav-btn:hover { background: var(--gold-light); }
+        .nav-btn.active { background: var(--gold); color: white; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .profile-section { display: none; animation: fadeIn 0.5s ease; }
+        .profile-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .profile-header { text-align: center; margin-bottom: 40px; }
+        .profile-emoji { font-size: 4em; margin-bottom: 15px; }
+        .profile-title { font-family: 'Playfair Display', serif; font-size: 2.2em; color: var(--red); margin-bottom: 10px; }
+        .profile-subtitle { color: var(--gold); font-weight: 600; font-size: 1.1em; }
+        .profile-description { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); margin-bottom: 25px; font-size: 1.05em; line-height: 1.8; border-left: 5px solid var(--gold); }
+        .keywords { text-align: center; color: var(--gold); font-weight: 600; margin: 20px 0; font-size: 1.1em; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px; }
+        @media (max-width: 700px) { .info-grid { grid-template-columns: 1fr; } .nav-btn { font-size: 0.7em; padding: 8px 10px; } }
+        .card { background: white; border-radius: 15px; padding: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+        .card-conseil { border-top: 4px solid var(--gold); }
+        .card-attention { border-top: 4px solid var(--red); }
+        .card-compatible { border-top: 4px solid #28a745; }
+        .card-ressource { border-top: 4px solid #6c5ce7; }
+        .card h3 { font-size: 1.1em; margin-bottom: 15px; }
+        .card-conseil h3 { color: var(--gold); }
+        .card-attention h3 { color: var(--red); }
+        .card-compatible h3 { color: #28a745; }
+        .card-ressource h3 { color: #6c5ce7; }
+        .card p { line-height: 1.7; }
+        .card ul { list-style: none; }
+        .card li { padding: 10px 0; padding-left: 30px; position: relative; border-bottom: 1px solid #f0f0f0; line-height: 1.6; }
+        .card li:last-child { border-bottom: none; }
+        .card-attention li::before { content: "⚠"; position: absolute; left: 0; }
+        .card-compatible li::before { content: "💕"; position: absolute; left: 0; }
+        .next-step { background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%); color: white; border-radius: 15px; padding: 35px; text-align: center; margin-top: 30px; }
+        .next-step h3 { font-family: 'Playfair Display', serif; font-size: 1.5em; margin-bottom: 15px; color: var(--gold); }
+        .next-step p { font-size: 1.05em; line-height: 1.7; margin-bottom: 25px; }
+        .cta-button { display: inline-block; background: var(--gold); color: var(--black); padding: 18px 40px; font-size: 1.1em; font-weight: 700; text-decoration: none; border-radius: 50px; transition: all 0.3s; }
+        .cta-button:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4); }
+        footer { background: var(--black); color: white; padding: 40px 20px; text-align: center; }
+        footer a { color: var(--gold); text-decoration: none; }
+        .intro-text { text-align: center; padding: 25px 20px; background: white; }
+        .intro-text p { max-width: 700px; margin: 0 auto; color: var(--gray); line-height: 1.8; }
+        .intro-text strong { color: var(--red); }
+    </style>
+</head>
+<body>
+<header>
+    <img src="https://www.lidywilliams-coaching.com/logo.png" alt="Lidy Williams Coaching" class="logo" onerror="this.style.display='none'">
+</header>
+<div class="hero">
+    <h1>Quel modèle de couple <span>te correspond ?</span></h1>
+    <p>Il n'existe pas qu'une seule façon d'aimer. Découvre parmi ces 11 modèles relationnels celui qui résonne le plus avec ta vision de l'amour et des relations.</p>
+</div>
+<nav class="profiles-nav">
+    <button class="nav-btn active" onclick="showProfile('monogamie')">💑 Monogamie</button>
+    <button class="nav-btn" onclick="showProfile('ouvert')">💫 Couple Ouvert</button>
+    <button class="nav-btn" onclick="showProfile('poly-h')">💜 Poly Hiérarchique</button>
+    <button class="nav-btn" onclick="showProfile('poly-e')">💛 Poly Égalitaire</button>
+    <button class="nav-btn" onclick="showProfile('anarchie')">🖤 Anarchie</button>
+    <button class="nav-btn" onclick="showProfile('asymetrique')">⚖️ Asymétrique</button>
+    <button class="nav-btn" onclick="showProfile('libertin')">🔥 Libertin</button>
+    <button class="nav-btn" onclick="showProfile('distance')">✈️ Distance</button>
+    <button class="nav-btn" onclick="showProfile('exploration')">⏰ Exploration</button>
+    <button class="nav-btn" onclick="showProfile('transition')">🌊 Transition</button>
+    <button class="nav-btn" onclick="showProfile('personnalise')">🎨 Personnalisé</button>
+</nav>
+<div class="intro-text"><p><strong>Rappelle-toi :</strong> aucun modèle n'est supérieur aux autres. Ce qui compte, c'est de choisir consciemment celui qui TE correspond vraiment, et de communiquer clairement avec tes partenaires.</p></div>
+<div class="container">
+
+<!-- 1. MONOGAMIE CONSCIENTE -->
+<section class="profile-section active" id="monogamie">
+    <div class="profile-header">
+        <div class="profile-emoji">💑</div>
+        <h2 class="profile-title">Monogamie Consciente</h2>
+        <p class="profile-subtitle">Engagement exclusif choisi consciemment</p>
+    </div>
+    <div class="profile-description">Tu valorises profondément la connexion exclusive et la construction d'une relation stable avec une seule personne. Pour toi, l'amour se cultive dans l'engagement total et la profondeur. Tu n'as pas besoin de chercher ailleurs ce que tu construis avec ta personne choisie. Ce n'est pas de la limitation — c'est un CHOIX conscient qui te correspond parfaitement. Tu définis ensemble ce que "fidélité" signifie pour VOUS.</div>
+    <p class="keywords">Profondeur • Engagement • Stabilité • Exclusivité • Choix actif</p>
+    <div class="info-grid">
+        <div class="card card-conseil">
+            <h3>💡 Mon conseil pour toi</h3>
+            <p>Cultive ta relation comme un jardin précieux. La monogamie consciente, c'est choisir activement ton·ta partenaire chaque jour, pas rester par défaut. Définissez ensemble vos règles sur le flirt, les amitiés, les réseaux sociaux. Et n'oublie pas : l'exclusivité demande autant de travail que n'importe quel autre modèle.</p>
+        </div>
+        <div class="card card-attention">
+            <h3>⚠️ Attention à...</h3>
+            <ul>
+                <li>La routine qui s'installe sans qu'on s'en rende compte</li>
+                <li>Confondre engagement et possession de l'autre</li>
+                <li>Négliger ton individualité au profit du "nous"</li>
+                <li>Croire que la monogamie est "plus facile" — elle ne l'est pas</li>
+            </ul>
+        </div>
+        <div class="card card-compatible">
+            <h3>💕 Tu es compatible avec...</h3>
+            <ul>
+                <li>Monogamie Consciente — connexion profonde garantie</li>
+                <li>Relation à Distance — si tu acceptes l'espace physique</li>
+                <li>Période d'Exploration — s'il/elle cherche la stabilité</li>
+            </ul>
+        </div>
+        <div class="card card-ressource">
+            <h3>📚 Template recommandé</h3>
+            <p>Utilise le <strong>Template 1 : Monogamie Consciente</strong> dans l'outil Accord de Couple pour définir précisément ce que fidélité signifie pour vous.</p>
+        </div>
+    </div>
+    <div class="next-step">
+        <h3>🚀 Et maintenant ?</h3>
+        <p>Découvre comment créer un couple vraiment épanoui avec la formation complète et l'outil Accord de Couple.</p>
+        <a href="https://page-vente-couple-emancipe-final.netlify.app/" class="cta-button">DÉCOUVRIR LA FORMATION</a>
+    </div>
+</section>
+
+<!-- 2. COUPLE OUVERT -->
+<section class="profile-section" id="ouvert">
+    <div class="profile-header">
+        <div class="profile-emoji">💫</div>
+        <h2 class="profile-title">Couple Ouvert</h2>
+        <p class="profile-subtitle">Relation principale + liberté sexuelle</p>
+    </div>
+    <div class="profile-description">Tu cherches le meilleur des deux mondes : une base solide avec ton·ta partenaire principal·e ET la liberté d'explorer d'autres connexions sexuelles. Tu crois qu'on peut s'aimer profondément tout en acceptant que l'attirance pour d'autres existe — et qu'elle n'enlève rien à votre lien. Transparence totale et couple reste priorité #1.</div>
+    <p class="keywords">Liberté • Ancrage • Transparence • Confiance • Priorité au couple</p>
+    <div class="info-grid">
+        <div class="card card-conseil">
+            <h3>💡 Mon conseil pour toi</h3>
+            <p>Les règles claires sont tes meilleures amies. Définis avec précision : QUI est acceptable, QUOI est permis, OÙ, QUAND, COMMENT vous communiquez avant/pendant/après. Protection santé stricte, tests réguliers. Et révise ces règles régulièrement car vos besoins évoluent.</p>
+        </div>
+        <div class="card card-attention">
+            <h3>⚠️ Attention à...</h3>
+            <ul>
+                <li>Les règles floues qui créent des malentendus et des blessures</li>
+                <li>Négliger ta relation principale au profit de l'excitation nouvelle</li>
+                <li>La jalousie non-exprimée qui s'accumule en silence</li>
+                <li>Que se passe-t-il si quelqu'un développe des sentiments ?</li>
+            </ul>
+        </div>
+        <div class="card card-compatible">
+            <h3>💕 Tu es compatible avec...</h3>
+            <ul>
+                <li>Couple Ouvert — vous parlez le même langage</li>
+                <li>Libertin/Échangiste — pour des aventures ensemble</li>
+                <li>Période d'Exploration — pour tester ce modèle</li>
+            </ul>
+        </div>
+        <div class="card card-ressource">
+            <h3>📚 Template recommandé</h3>
+            <p>Utilise le <strong>Template 2 : Couple Ouvert</strong> dans l'outil Accord de Couple — le plus détaillé car il y a beaucoup de variables à définir.</p>
+        </div>
+    </div>
+    <div class="next-step">
+        <h3>🚀 Et maintenant ?</h3>
+        <p>Découvre comment créer un couple vraiment épanoui avec la formation complète et l'outil Accord de Couple.</p>
+        <a href="https://page-vente-couple-emancipe-final.netlify.app/" class="cta-button">DÉCOUVRIR LA FORMATION</a>
+    </div>
+</section>
+
+<!-- 3. POLYAMOUR HIÉRARCHIQUE -->
+<section class="profile-section" id="poly-h">
+    <div class="profile-header">
+        <div class="profile-emoji">💜</div>
+        <h2 class="profile-title">Polyamour Hiérarchique</h2>
+        <p class="profile-subtitle">Partenaire primaire + secondaires</p>
+    </div>
+    <div class="profile-description">Tu ressens que ton cœur a la capacité d'aimer plusieurs personnes, mais tu as besoin d'une structure claire avec des priorités définies. Tu as un·e partenaire primaire (souvent avec qui tu vis, partages les finances, élèves des enfants) et des partenaires secondaires avec qui tu développes aussi des relations amoureuses significatives. La hiérarchie est explicite et assumée.</div>
+    <p class="keywords">Structure • Priorités claires • Amour pluriel • Hiérarchie explicite • Sécurité</p>
+    <div class="info-grid">
+        <div class="card card-conseil">
+            <h3>💡 Mon conseil pour toi</h3>
+            <p>Sois transparent·e sur la hiérarchie dès le début avec tous·tes partenaires. Tes partenaires secondaires doivent savoir et accepter leur place. Définis clairement ce que "primaire" signifie concrètement : temps, décisions, veto ? Et assure-toi que chaque relation reçoit l'attention promise.</p>
+        </div>
+        <div class="card card-attention">
+            <h3>⚠️ Attention à...</h3>
+            <ul>
+                <li>Les partenaires secondaires qui souffrent de leur statut</li>
+                <li>L'épuisement émotionnel — trop de relations à gérer</li>
+                <li>Le droit de veto utilisé de façon abusive</li>
+                <li>Les méta qui ne s'entendent pas et créent du drama</li>
+            </ul>
+        </div>
+        <div class="card card-compatible">
+            <h3>💕 Tu es compatible avec...</h3>
+            <ul>
+                <li>Polyamour Hiérarchique — compréhension mutuelle</li>
+                <li>Polyamour Égalitaire — transition possible</li>
+                <li>Couple Ouvert — si les émotions restent gérables</li>
+            </ul>
+        </div>
+        <div class="card card-ressource">
+            <h3>📚 Template recommandé</h3>
+            <p>Utilise le <strong>Template 3 : Polyamour Hiérarchique</strong> dans l'outil Accord de Couple pour définir clairement les priorités et les droits de chacun·e.</p>
+        </div>
+    </div>
+    <div class="next-step">
+        <h3>🚀 Et maintenant ?</h3>
+        <p>Découvre comment créer un couple vraiment épanoui avec la formation complète et l'outil Accord de Couple.</p>
+        <a href="https://page-vente-couple-emancipe-final.netlify.app/" class="cta-button">DÉCOUVRIR LA FORMATION</a>
+    </div>
+</section>
+
+<!-- 4. POLYAMOUR ÉGALITAIRE -->
+<section class="profile-section" id="poly-e">
+    <div class="profile-header">
+        <div class="profile-emoji">💛</div>
+        <h2 class="profile-title">Polyamour Égalitaire</h2>
+        <p class="profile-subtitle">Toutes les relations ont valeur égale</p>
+    </div>
+    <div class="profile-description">Pour toi, l'amour n'a pas de hiérarchie. Toutes tes relations amoureuses ont une valeur égale — pas de primaire/secondaire. Chaque relation évolue organiquement selon ses propres besoins et dynamiques. Tu refuses de mettre une personne "au-dessus" d'une autre et tu valorises l'autonomie de chaque lien.</div>
+    <p class="keywords">Égalité • Autonomie • Authenticité • Pas de hiérarchie • Évolution organique</p>
+    <div class="info-grid">
+        <div class="card card-conseil">
+            <h3>💡 Mon conseil pour toi</h3>
+            <p>L'égalité ne veut pas dire temps égal ou énergie égale — c'est impossible. C'est plutôt que chaque relation a le droit d'évoluer selon ses propres besoins sans contrainte artificielle. Communique clairement tes limites de temps et d'énergie à tous·tes tes partenaires.</p>
+        </div>
+        <div class="card card-attention">
+            <h3>⚠️ Attention à...</h3>
+            <ul>
+                <li>La hiérarchie implicite qui s'installe malgré tout</li>
+                <li>Les décisions pratiques (logement, finances) qui créent de facto une hiérarchie</li>
+                <li>L'épuisement à vouloir tout équilibrer parfaitement</li>
+                <li>Les partenaires qui veulent plus de structure</li>
+            </ul>
+        </div>
+        <div class="card card-compatible">
+            <h3>💕 Tu es compatible avec...</h3>
+            <ul>
+                <li>Polyamour Égalitaire — philosophie partagée</li>
+                <li>Anarchie Relationnelle — valeurs proches</li>
+                <li>Modèle Personnalisé — vous pouvez co-créer</li>
+            </ul>
+        </div>
+        <div class="card card-ressource">
+            <h3>📚 Template recommandé</h3>
+            <p>Utilise le <strong>Template 4 : Polyamour Égalitaire</strong> dans l'outil Accord de Couple pour naviguer l'équilibre sans hiérarchie imposée.</p>
+        </div>
+    </div>
+    <div class="next-step">
+        <h3>🚀 Et maintenant ?</h3>
+        <p>Découvre comment créer un couple vraiment épanoui avec la formation complète et l'outil Accord de Couple.</p>
+        <a href="https://page-vente-couple-emancipe-final.netlify.app/" class="cta-button">DÉCOUVRIR LA FORMATION</a>
+    </div>
+</section>
+
+<!-- 5. ANARCHIE RELATIONNELLE -->
+<section class="profile-section" id="anarchie">
+    <div class="profile-header">
+        <div class="profile-emoji">🖤</div>
+        <h2 class="profile-title">Anarchie Relationnelle</h2>
+        <p class="profile-subtitle">Sans hiérarchies ni catégories</p>
+    </div>
+    <div class="profile-description">Tu rejettes totalement les hiérarchies relationnelles et les "escalators" conventionnels. Chaque relation se définit librement, sans catégories comme "ami", "amant", "partenaire". Tu refuses que la société dicte ce qu'une relation "devrait" être. Tu crées tes propres règles pour chaque lien unique.</div>
+    <p class="keywords">Liberté totale • Pas de catégories • Anti-escalator • Authenticité • Création</p>
+    <div class="info-grid">
+        <div class="card card-conseil">
+            <h3>💡 Mon conseil pour toi</h3>
+            <p>Ta liberté créative est ta force, mais elle demande une communication EXCEPTIONNELLE. Documente vos accords (même informellement), revisitez-les régulièrement, et assure-toi que tout le monde est vraiment sur la même page — pas juste en apparence.</p>
+        </div>
+        <div class="card card-attention">
+            <h3>⚠️ Attention à...</h3>
+            <ul>
+                <li>Les partenaires qui ont besoin de plus de structure</li>
+                <li>La fatigue de devoir constamment tout réinventer</li>
+                <li>L'impression d'être "trop compliqué·e" pour les autres</li>
+                <li>Le manque de modèles et de repères peut être déstabilisant</li>
+            </ul>
+        </div>
+        <div class="card card-compatible">
+            <h3>💕 Tu es compatible avec...</h3>
+            <ul>
+                <li>Anarchie Relationnelle — vous vous comprenez</li>
+                <li>Polyamour Égalitaire — valeurs proches</li>
+                <li>Modèle Personnalisé — adaptabilité partagée</li>
+            </ul>
+        </div>
+        <div class="card card-ressource">
+            <h3>📚 Template recommandé</h3>
+            <p>Utilise le <strong>Template 5 : Anarchie Relationnelle</strong> dans l'outil Accord de Couple pour créer des accords uniques sans catégories conventionnelles.</p>
+        </div>
+    </div>
+    <div class="next-step">
+        <h3>🚀 Et maintenant ?</h3>
+        <p>Découvre comment créer un couple vraiment épanoui avec la formation complète et l'outil Accord de Couple.</p>
+        <a href="https://page-vente-couple-emancipe-final.netlify.app/" class="cta-button">DÉCOUVRIR LA FORMATION</a>
+    </div>
+</section>
+
+<!-- 6. RELATION ASYMÉTRIQUE -->
+<section class="profile-section" id="asymetrique">
+    <div class="profile-header">
+        <div class="profile-emoji">⚖️</div>
+        <h2 class="profile-title">Relation Asymétrique</h2>
+        <p class="profile-subtitle">Libertés différentes par accord mutuel</p>
+    </div>
+    <div class="profile-description">Dans votre couple, un·e partenaire a plus de liberté que l'autre — et c'est PAR ACCORD MUTUEL. Peut-être que l'un·e est polyamoureux·se et l'autre monogame par choix. Peut-être que l'un·e voyage beaucoup et l'autre préfère la stabilité. Ce modèle nécessite une vigilance extrême pour éviter toute manipulation.</div>
+    <p class="keywords">Accord mutuel • Vigilance • Équilibre différent • Consentement éclairé • Honnêteté</p>
+    <div class="info-grid">
+        <div class="card card-conseil">
+            <h3>💡 Mon conseil pour toi</h3>
+            <p>Ce modèle ne fonctionne QUE si les deux sont VRAIMENT OK avec l'asymétrie — pas juste pour "garder" l'autre. Vérifiez régulièrement que le consentement est toujours présent et que personne ne se sacrifie. Un check-in honnête tous les mois est essentiel.</p>
+        </div>
+        <div class="card card-attention">
+            <h3>⚠️ Attention à...</h3>
+            <ul>
+                <li>La manipulation déguisée en "accord" — sois très vigilant·e</li>
+                <li>Le ressentiment qui s'accumule chez celui/celle avec moins de liberté</li>
+                <li>La pression sociale qui juge ce modèle "injuste"</li>
+                <li>Le déséquilibre de pouvoir qui peut devenir toxique</li>
+            </ul>
+        </div>
+        <div class="card card-compatible">
+            <h3>💕 Tu es compatible avec...</h3>
+            <ul>
+                <li>Quelqu'un qui accepte VRAIMENT cette asymétrie</li>
+                <li>Quelqu'un avec des besoins différents des tiens</li>
+                <li>Couple en Transition — vers plus d'équilibre éventuel</li>
+            </ul>
+        </div>
+        <div class="card card-ressource">
+            <h3>📚 Template recommandé</h3>
+            <p>Utilise le <strong>Template 6 : Relation Asymétrique</strong> dans l'outil Accord de Couple — avec les sections de vigilance contre la manipulation.</p>
+        </div>
+    </div>
+    <div class="next-step">
+        <h3>🚀 Et maintenant ?</h3>
+        <p>Découvre comment créer un couple vraiment épanoui avec la formation complète et l'outil Accord de Couple.</p>
+        <a href="https://page-vente-couple-emancipe-final.netlify.app/" class="cta-button">DÉCOUVRIR LA FORMATION</a>
+    </div>
+</section>
+
+<!-- 7. LIBERTIN / ÉCHANGISTE -->
+<section class="profile-section" id="libertin">
+    <div class="profile-header">
+        <div class="profile-emoji">🔥</div>
+        <h2 class="profile-title">Libertin / Échangiste</h2>
+        <p class="profile-subtitle">Exploration sexuelle ensemble</p>
+    </div>
+    <div class="profile-description">Vous explorez la sexualité ENSEMBLE, jamais séparément. Que ce soit en club, en soirée privée ou avec d'autres couples, l'aventure se vit à deux. Le focus est sur le plaisir partagé et l'excitation de vivre ces moments ensemble. C'est votre jardin secret de couple.</div>
+    <p class="keywords">Ensemble • Plaisir partagé • Complicité • Aventure à deux • Excitation</p>
+    <div class="info-grid">
+        <div class="card card-conseil">
+            <h3>💡 Mon conseil pour toi</h3>
+            <p>La règle d'or : ENSEMBLE. Définissez clairement ce qui se passe si l'un·e veut arrêter en pleine soirée (toujours respecté !). Créez un signal discret pour communiquer vos envies ou malaises. Et débriefez toujours après — c'est là que la connexion se renforce.</p>
+        </div>
+        <div class="card card-attention">
+            <h3>⚠️ Attention à...</h3>
+            <ul>
+                <li>La pression de "participer" même quand tu n'es pas à l'aise</li>
+                <li>Les sentiments non-prévus pour d'autres personnes</li>
+                <li>La comparaison avec d'autres partenaires</li>
+                <li>L'alcool qui fait prendre des décisions regrettées</li>
+            </ul>
+        </div>
+        <div class="card card-compatible">
+            <h3>💕 Tu es compatible avec...</h3>
+            <ul>
+                <li>Libertin/Échangiste — même philosophie</li>
+                <li>Couple Ouvert — si vous voulez élargir</li>
+                <li>Période d'Exploration — pour tester</li>
+            </ul>
+        </div>
+        <div class="card card-ressource">
+            <h3>📚 Template recommandé</h3>
+            <p>Utilise le <strong>Template 7 : Libertin/Échangiste</strong> dans l'outil Accord de Couple — avec 15 sections détaillées pour tout prévoir.</p>
+        </div>
+    </div>
+    <div class="next-step">
+        <h3>🚀 Et maintenant ?</h3>
+        <p>Découvre comment créer un couple vraiment épanoui avec la formation complète et l'outil Accord de Couple.</p>
+        <a href="https://page-vente-couple-emancipe-final.netlify.app/" class="cta-button">DÉCOUVRIR LA FORMATION</a>
+    </div>
+</section>
+
+<!-- 8. RELATION À DISTANCE -->
+<section class="profile-section" id="distance">
+    <div class="profile-header">
+        <div class="profile-emoji">✈️</div>
+        <h2 class="profile-title">Relation à Distance</h2>
+        <p class="profile-subtitle">Accords adaptés à la distance</p>
+    </div>
+    <div class="profile-description">Vous êtes séparé·e·s géographiquement — par choix ou par circonstances. Ce modèle demande des accords clairs sur ce qui est permis pendant les périodes séparées et pendant les visites. Certains couples sont exclusifs même à distance, d'autres ont des libertés définies. L'important c'est la clarté.</div>
+    <p class="keywords">Distance • Clarté • Confiance • Communication • Retrouvailles</p>
+    <div class="info-grid">
+        <div class="card card-conseil">
+            <h3>💡 Mon conseil pour toi</h3>
+            <p>Définissez clairement : que se passe-t-il PENDANT la distance ? Et PENDANT les visites ? Créez des rituels de connexion quotidiens (appel du soir, message du matin). Planifiez les visites à l'avance pour avoir quelque chose à attendre. Et parlez de la fin de la distance — est-elle temporaire ou permanente ?</p>
+        </div>
+        <div class="card card-attention">
+            <h3>⚠️ Attention à...</h3>
+            <ul>
+                <li>L'idéalisation du/de la partenaire qu'on ne voit pas souvent</li>
+                <li>La déconnexion émotionnelle qui s'installe progressivement</li>
+                <li>Les besoins physiques non-satisfaits qui créent de la frustration</li>
+                <li>Les attentes irréalistes lors des retrouvailles</li>
+            </ul>
+        </div>
+        <div class="card card-compatible">
+            <h3>💕 Tu es compatible avec...</h3>
+            <ul>
+                <li>Relation à Distance — vous comprenez les défis</li>
+                <li>Monogamie Consciente — même à distance</li>
+                <li>Couple Ouvert — si vous acceptez la liberté pendant la distance</li>
+            </ul>
+        </div>
+        <div class="card card-ressource">
+            <h3>📚 Template recommandé</h3>
+            <p>Utilise le <strong>Template 8 : Relation à Distance</strong> dans l'outil Accord de Couple — avec 15 sections pour gérer distance et retrouvailles.</p>
+        </div>
+    </div>
+    <div class="next-step">
+        <h3>🚀 Et maintenant ?</h3>
+        <p>Découvre comment créer un couple vraiment épanoui avec la formation complète et l'outil Accord de Couple.</p>
+        <a href="https://page-vente-couple-emancipe-final.netlify.app/" class="cta-button">DÉCOUVRIR LA FORMATION</a>
+    </div>
+</section>
+
+<!-- 9. PÉRIODE D'EXPLORATION -->
+<section class="profile-section" id="exploration">
+    <div class="profile-header">
+        <div class="profile-emoji">⏰</div>
+        <h2 class="profile-title">Période d'Exploration</h2>
+        <p class="profile-subtitle">Tester un nouveau modèle</p>
+    </div>
+    <div class="profile-description">Tu es en période d'essai ! Vous testez un nouveau modèle relationnel (3-6 mois typiquement) avant de décider si vous voulez le garder. C'est une phase temporaire avec des check-ins réguliers pour évaluer comment ça se passe. Parfait pour ceux qui veulent ouvrir leur couple ou changer de dynamique.</div>
+    <p class="keywords">Test • Temporaire • Check-ins • Flexibilité • Apprentissage</p>
+    <div class="info-grid">
+        <div class="card card-conseil">
+            <h3>💡 Mon conseil pour toi</h3>
+            <p>Définis une durée claire et une date de bilan. Créez des critères de succès : qu'est-ce qui vous dira que ça marche ou pas ? Faites des check-ins hebdomadaires minimum. Et rappelez-vous : c'est OK de décider que ce modèle ne vous convient pas. L'exploration est un succès même si elle mène à un "non".</p>
+        </div>
+        <div class="card card-attention">
+            <h3>⚠️ Attention à...</h3>
+            <ul>
+                <li>Prolonger indéfiniment sans jamais décider</li>
+                <li>Ignorer les signaux d'alarme "parce que c'est juste un test"</li>
+                <li>Ne pas avoir de critères clairs de succès/échec</li>
+                <li>Oublier que les émotions sont réelles même en "test"</li>
+            </ul>
+        </div>
+        <div class="card card-compatible">
+            <h3>💕 Tu es compatible avec...</h3>
+            <ul>
+                <li>Quelqu'un d'ouvert·e à l'expérimentation</li>
+                <li>Quelqu'un de patient·e et communicatif·ve</li>
+                <li>Couple en Transition — vous êtes dans la même dynamique</li>
+            </ul>
+        </div>
+        <div class="card card-ressource">
+            <h3>📚 Template recommandé</h3>
+            <p>Utilise le <strong>Template 9 : Période d'Exploration</strong> dans l'outil Accord de Couple — avec 14 sections incluant durée, critères et bilans.</p>
+        </div>
+    </div>
+    <div class="next-step">
+        <h3>🚀 Et maintenant ?</h3>
+        <p>Découvre comment créer un couple vraiment épanoui avec la formation complète et l'outil Accord de Couple.</p>
+        <a href="https://page-vente-couple-emancipe-final.netlify.app/" class="cta-button">DÉCOUVRIR LA FORMATION</a>
+    </div>
+</section>
+
+<!-- 10. COUPLE EN TRANSITION -->
+<section class="profile-section" id="transition">
+    <div class="profile-header">
+        <div class="profile-emoji">🌊</div>
+        <h2 class="profile-title">Couple en Transition</h2>
+        <p class="profile-subtitle">Entre deux modèles</p>
+    </div>
+    <div class="profile-description">Vous êtes entre deux modèles, dans une période d'incertitude assumée. Peut-être que vous passez de la monogamie au couple ouvert, ou l'inverse. Peut-être que vous ne savez pas encore où vous allez. C'est OK. Vous naviguez l'inconnu ensemble avec une communication renforcée.</div>
+    <p class="keywords">Transition • Incertitude assumée • Communication renforcée • Patience • Évolution</p>
+    <div class="info-grid">
+        <div class="card card-conseil">
+            <h3>💡 Mon conseil pour toi</h3>
+            <p>Acceptez l'inconfort de ne pas savoir. Communiquez ENCORE PLUS que d'habitude. Faites des check-ins quotidiens si nécessaire. Définissez des règles temporaires même si elles changeront. Et soyez patient·e·s — les transitions prennent du temps.</p>
+        </div>
+        <div class="card card-attention">
+            <h3>⚠️ Attention à...</h3>
+            <ul>
+                <li>La pression de "décider vite" — prenez votre temps</li>
+                <li>Les décisions prises sous le coup de l'émotion</li>
+                <li>Négliger les besoins de l'autre dans la transition</li>
+                <li>Rester en transition indéfiniment par peur de choisir</li>
+            </ul>
+        </div>
+        <div class="card card-compatible">
+            <h3>💕 Tu es compatible avec...</h3>
+            <ul>
+                <li>Quelqu'un de patient·e et flexible</li>
+                <li>Quelqu'un qui accepte l'incertitude</li>
+                <li>Période d'Exploration — phases similaires</li>
+            </ul>
+        </div>
+        <div class="card card-ressource">
+            <h3>📚 Template recommandé</h3>
+            <p>Utilise le <strong>Template 10 : Couple en Transition</strong> dans l'outil Accord de Couple — 16 sections pour naviguer l'incertitude ensemble.</p>
+        </div>
+    </div>
+    <div class="next-step">
+        <h3>🚀 Et maintenant ?</h3>
+        <p>Découvre comment créer un couple vraiment épanoui avec la formation complète et l'outil Accord de Couple.</p>
+        <a href="https://page-vente-couple-emancipe-final.netlify.app/" class="cta-button">DÉCOUVRIR LA FORMATION</a>
+    </div>
+</section>
+
+<!-- 11. MODÈLE PERSONNALISÉ -->
+<section class="profile-section" id="personnalise">
+    <div class="profile-header">
+        <div class="profile-emoji">🎨</div>
+        <h2 class="profile-title">Modèle Personnalisé</h2>
+        <p class="profile-subtitle">Crée ton propre modèle unique</p>
+    </div>
+    <div class="profile-description">Aucun template existant ne te correspond ? Tu veux créer ton propre modèle relationnel de A à Z ! Tu es l'architecte de ta relation et tu refuses de te conformer à des cases préexistantes. Tu prends des éléments de différents modèles et tu crées quelque chose d'unique qui correspond parfaitement à ton couple.</div>
+    <p class="keywords">Création • Unique • Sur-mesure • Liberté totale • Innovation</p>
+    <div class="info-grid">
+        <div class="card card-conseil">
+            <h3>💡 Mon conseil pour toi</h3>
+            <p>Commence par identifier ce qui NE fonctionne PAS dans les modèles existants. Puis liste ce dont tu as absolument besoin. Inspire-toi des autres templates pour les sections pratiques (communication, conflits, santé). Et documente tout — ton modèle unique mérite d'être écrit.</p>
+        </div>
+        <div class="card card-attention">
+            <h3>⚠️ Attention à...</h3>
+            <ul>
+                <li>Créer quelque chose de trop complexe à maintenir</li>
+                <li>Oublier des aspects pratiques importants</li>
+                <li>Avoir du mal à expliquer ton modèle aux autres</li>
+                <li>Le/la partenaire qui ne comprend pas ta vision</li>
+            </ul>
+        </div>
+        <div class="card card-compatible">
+            <h3>💕 Tu es compatible avec...</h3>
+            <ul>
+                <li>Modèle Personnalisé — vous co-créez ensemble</li>
+                <li>Anarchie Relationnelle — liberté partagée</li>
+                <li>Quelqu'un d'ouvert·e et créatif·ve</li>
+            </ul>
+        </div>
+        <div class="card card-ressource">
+            <h3>📚 Template recommandé</h3>
+            <p>Utilise le <strong>Template 11 : Modèle Personnalisé</strong> dans l'outil Accord de Couple — un guide complet pour créer ton propre modèle de A à Z.</p>
+        </div>
+    </div>
+    <div class="next-step">
+        <h3>🚀 Et maintenant ?</h3>
+        <p>Découvre comment créer un couple vraiment épanoui avec la formation complète et l'outil Accord de Couple.</p>
+        <a href="https://page-vente-couple-emancipe-final.netlify.app/" class="cta-button">DÉCOUVRIR LA FORMATION</a>
+    </div>
+</section>
+
+</div>
+<footer>
+    <p><strong>© 2025 <a href="https://www.lidywilliams-coaching.com">Lidy Williams Coaching</a></strong></p>
+    <p>Créer son couple émancipé 💝</p>
+</footer>
+<script>
+function showProfile(id) {
+    document.querySelectorAll(".profile-section").forEach(function(s) { s.classList.remove("active"); });
+    document.querySelectorAll(".nav-btn").forEach(function(b) { b.classList.remove("active"); });
+    document.getElementById(id).classList.add("active");
+    event.target.classList.add("active");
+    document.querySelector(".container").scrollIntoView({ behavior: "smooth" });
+}
+window.addEventListener("load", function() {
+    var hash = window.location.hash.substring(1);
+    if (hash && document.getElementById(hash)) {
+        showProfileDirect(hash);
+    }
+});
+function showProfileDirect(id) {
+    document.querySelectorAll(".profile-section").forEach(function(s) { s.classList.remove("active"); });
+    document.querySelectorAll(".nav-btn").forEach(function(b) { b.classList.remove("active"); });
+    document.getElementById(id).classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(function(b) {
+        if (b.getAttribute("onclick") && b.getAttribute("onclick").includes(id)) { b.classList.add("active"); }
+    });
+    setTimeout(function() { window.scrollTo({ top: 0, behavior: "smooth" }); }, 100);
+}
+</script>
+</body>
+</html>
